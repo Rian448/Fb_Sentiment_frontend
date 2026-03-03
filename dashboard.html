@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Analytics Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <h1>Social Media Analytics Dashboard</h1>
+            <p class="welcome-text">Welcome, Mr. Garcia</p>
+        </div>
+        <button class="logout-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            Logout
+        </button>
+    </header>
+
+    <main class="main-content">
+        <section class="card date-filter-card">
+            <div class="card-header">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <h2>Date Range Filter</h2>
+            </div>
+            <p class="card-subtitle">Select date range to retrieve and analyze posts (FR-03)</p>
+            <div class="date-picker">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Feb 01, 2026 - Mar 03, 2026</span>
+            </div>
+            <p class="date-info">Showing data from <span class="highlight">Feb 01, 2026</span> to <span class="highlight">Mar 03, 2026</span></p>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3 class="stat-title blue">Total Posts</h3>
+                <p class="stat-value">--</p>
+                <p class="stat-footer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    In selected range
+                </p>
+            </div>
+            <div class="stat-card">
+                <h3 class="stat-title purple">Total Reactions</h3>
+                <p class="stat-value">--</p>
+                <p class="stat-footer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                    </svg>
+                    All reaction types
+                </p>
+            </div>
+            <div class="stat-card">
+                <h3 class="stat-title brown">Total Comments</h3>
+                <p class="stat-value">--</p>
+                <p class="stat-footer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    Across all posts
+                </p>
+            </div>
+            <div class="stat-card">
+                <h3 class="stat-title teal">Total Shares</h3>
+                <p class="stat-value">--</p>
+                <p class="stat-footer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    Total distribution
+                </p>
+            </div>
+        </section>
+
+        <nav class="tabs">
+            <button class="tab active">Overview</button>
+            <button class="tab">Posts & Metrics</button>
+            <button class="tab">Insights</button>
+            <button class="tab">Sentiment</button>
+            <button class="tab">Trends</button>
+            <button class="tab">Reports</button>
+        </nav>
+
+        <!-- Charts Row 1 -->
+        <section class="charts-grid">
+            <div class="card chart-card">
+                <h3 class="chart-title">Reaction Distribution</h3>
+                <p class="chart-subtitle">Total reactions by type across all posts (FR-12)</p>
+                <h4 class="section-label">Reaction Counts</h4>
+                <div class="chart-container">
+                    <canvas id="reactionBarChart"></canvas>
+                </div>
+                <h4 class="section-label">Reaction Percentage</h4>
+                <div class="chart-container pie-container">
+                    <canvas id="reactionPieChart"></canvas>
+                </div>
+                <div class="reaction-stats">
+                    <div class="reaction-stat">
+                        <span class="reaction-label">Like:</span>
+                        <span class="reaction-value">--</span>
+                    </div>
+                    <div class="reaction-stat">
+                        <span class="reaction-label">Love:</span>
+                        <span class="reaction-value">--</span>
+                    </div>
+                    <div class="reaction-stat">
+                        <span class="reaction-label">Haha:</span>
+                        <span class="reaction-value">--</span>
+                    </div>
+                    <div class="reaction-stat">
+                        <span class="reaction-label">Wow:</span>
+                        <span class="reaction-value">--</span>
+                    </div>
+                    <div class="reaction-stat">
+                        <span class="reaction-label">Sad:</span>
+                        <span class="reaction-value">--</span>
+                    </div>
+                    <div class="reaction-stat">
+                        <span class="reaction-label">Angry:</span>
+                        <span class="reaction-value">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card chart-card">
+                <h3 class="chart-title">Overall Sentiment Analysis</h3>
+                <p class="chart-subtitle">Aggregated sentiment across all posts (FR-13)</p>
+                <h4 class="section-label">Sentiment Distribution</h4>
+                <div class="chart-container pie-container">
+                    <canvas id="sentimentPieChart"></canvas>
+                </div>
+                <h4 class="section-label">Sentiment Comparison</h4>
+                <div class="chart-container">
+                    <canvas id="sentimentBarChart"></canvas>
+                </div>
+                <div class="dominant-sentiment">
+                    <div>
+                        <h4>Dominant Sentiment</h4>
+                        <p class="sentiment-note">Based on all comments across all posts</p>
+                    </div>
+                    <span class="sentiment-positive">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Row 2 - Engagement Trends -->
+        <section class="card chart-card full-width">
+            <h3 class="chart-title">Engagement Trends</h3>
+            <p class="chart-subtitle">Daily engagement metrics over time (FR-14)</p>
+            <h4 class="section-label">Engagement Timeline</h4>
+            <div class="chart-container large">
+                <canvas id="engagementLineChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Charts Row 3 - Cumulative Engagement -->
+        <section class="card chart-card full-width">
+            <h4 class="section-label">Cumulative Engagement</h4>
+            <div class="chart-container large">
+                <canvas id="cumulativeAreaChart"></canvas>
+            </div>
+            <div class="trend-summary">
+                <h4>Trend Summary</h4>
+                <div class="trend-stats">
+                    <div class="trend-stat">
+                        <span class="trend-value blue">--</span>
+                        <span class="trend-label">Total Reactions</span>
+                    </div>
+                    <div class="trend-stat">
+                        <span class="trend-value green">--</span>
+                        <span class="trend-label">Total Comments</span>
+                    </div>
+                    <div class="trend-stat">
+                        <span class="trend-value orange">--</span>
+                        <span class="trend-label">Total Shares</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Date labels for timeline charts
+        const dateLabels = [
+            'Feb 01', 'Feb 03', 'Feb 05', 'Feb 07', 'Feb 09', 'Feb 11', 'Feb 13', 
+            'Feb 15', 'Feb 17', 'Feb 19', 'Feb 21', 'Feb 23', 'Feb 25', 'Feb 27', 
+            'Mar 01', 'Mar 03'
+        ];
+
+        // Reaction Bar Chart
+        new Chart(document.getElementById('reactionBarChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Like', 'Love', 'Haha', 'Wow', 'Sad', 'Angry'],
+                datasets: [{
+                    data: [],
+                    backgroundColor: '#5b6ef7',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 10000, grid: { color: '#f0f0f0' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Reaction Pie Chart
+        new Chart(document.getElementById('reactionPieChart'), {
+            type: 'pie',
+            data: {
+                labels: ['Like', 'Love', 'Haha', 'Wow', 'Sad', 'Angry'],
+                datasets: [{
+                    data: [],
+                    backgroundColor: ['#5b6ef7', '#a855f7', '#facc15', '#f97316', '#6b7280', '#ef4444']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { usePointStyle: true, padding: 15 }
+                    }
+                }
+            }
+        });
+
+        // Sentiment Pie Chart
+        new Chart(document.getElementById('sentimentPieChart'), {
+            type: 'pie',
+            data: {
+                labels: ['Positive', 'Neutral', 'Negative'],
+                datasets: [{
+                    data: [],
+                    backgroundColor: ['#22c55e', '#6b7280', '#ef4444']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { usePointStyle: true, padding: 15 }
+                    }
+                }
+            }
+        });
+
+        // Sentiment Bar Chart
+        new Chart(document.getElementById('sentimentBarChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Positive', 'Negative', 'Neutral'],
+                datasets: [{
+                    data: [],
+                    backgroundColor: ['#22c55e', '#ef4444', '#6b7280'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 60, grid: { color: '#f0f0f0' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Engagement Line Chart
+        const reactionsData = [];
+        const commentsData = [];
+        const sharesData = [];
+
+        new Chart(document.getElementById('engagementLineChart'), {
+            type: 'line',
+            data: {
+                labels: dateLabels,
+                datasets: [
+                    {
+                        label: 'Reactions',
+                        data: reactionsData,
+                        borderColor: '#5b6ef7',
+                        backgroundColor: '#5b6ef7',
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#fff',
+                        pointBorderWidth: 2
+                    },
+                    {
+                        label: 'Comments',
+                        data: commentsData,
+                        borderColor: '#22c55e',
+                        backgroundColor: '#22c55e',
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#fff',
+                        pointBorderWidth: 2
+                    },
+                    {
+                        label: 'Shares',
+                        data: sharesData,
+                        borderColor: '#f97316',
+                        backgroundColor: '#f97316',
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#fff',
+                        pointBorderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { usePointStyle: true, padding: 20 }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 1200, grid: { color: '#f0f0f0' } },
+                    x: { grid: { color: '#f0f0f0' } }
+                }
+            }
+        });
+
+        // Cumulative Area Chart
+        new Chart(document.getElementById('cumulativeAreaChart'), {
+            type: 'line',
+            data: {
+                labels: dateLabels,
+                datasets: [
+                    {
+                        label: 'Reactions',
+                        data: [],
+                        borderColor: '#5b6ef7',
+                        backgroundColor: 'rgba(91, 110, 247, 0.5)',
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Comments',
+                        data: [],
+                        borderColor: '#22c55e',
+                        backgroundColor: 'rgba(34, 197, 94, 0.5)',
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Shares',
+                        data: [],
+                        borderColor: '#f97316',
+                        backgroundColor: 'rgba(249, 115, 22, 0.5)',
+                        fill: true,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { usePointStyle: true, padding: 20 }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 1400, grid: { color: '#f0f0f0' }, stacked: false },
+                    x: { grid: { color: '#f0f0f0' } }
+                }
+            }
+        });
+
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
